@@ -1,4 +1,4 @@
-name: Minimal CI
+name: Build and Test
 
 on:
   push:
@@ -7,63 +7,27 @@ on:
     branches: [ main ]
 
 jobs:
-  basic-validation:
-    name: Basic Project Validation
+  build-and-test:
+    name: Build and Test Project
     runs-on: ubuntu-latest
     
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-    
-    - name: Validate project structure
-      run: |
-        echo "✅ Validating Universal AI Development Assistant..."
-        echo "📁 Project structure:"
-        ls -la
-        
-        echo "🦀 Backend validation:"
-        if [ -f "backend/Cargo.toml" ]; then
-          echo "✅ Backend Cargo.toml found"
-          head -10 backend/Cargo.toml
-        else
-          echo "⚠️ Backend Cargo.toml not found"
-        fi
-        
-        echo "⚛️ Frontend validation:"
-        if [ -f "frontend/package.json" ]; then
-          echo "✅ Frontend package.json found"
-          head -10 frontend/package.json
-        else
-          echo "⚠️ Frontend package.json not found"
-        fi
-        
-        echo "📚 Documentation validation:"
-        if [ -f "README.md" ]; then
-          echo "✅ README.md found"
-          wc -l README.md
-        else
-          echo "⚠️ README.md not found"
-        fi
-        
-        echo "🐳 Docker validation:"
-        if [ -f "docker-compose.yml" ]; then
-          echo "✅ Docker Compose found"
-        else
-          echo "⚠️ Docker Compose not found"
-        fi
-        
-        echo "🎉 Basic validation completed successfully!"
-        echo "🚀 Universal AI Development Assistant structure is valid!"
 
-  success-message:
-    name: Success Notification
-    runs-on: ubuntu-latest
-    needs: basic-validation
-    
-    steps:
-    - name: Success message
-      run: |
-        echo "🎉 SUCCESS! Universal AI Development Assistant validation passed!"
-        echo "✅ All basic checks completed"
-        echo "🚀 Ready for development and deployment"
-        echo "🏆 Platform status: HEALTHY"
+    - name: Set up Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        override: true
+
+    - name: Set up Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: '3.x'
+
+    - name: Make script executable
+      run: chmod +x scripts/build_and_test.sh
+
+    - name: Run build and test script
+      run: ./scripts/build_and_test.sh
