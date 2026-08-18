@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **Historical snapshot:** This document records an earlier development state and may
+> contain outdated readiness, deployment, performance, completion, or release claims.
+> For the current project status, use [`README.md`](README.md) together with the current
+> source code and tests.
+
 # 🚀 GitHub Update Guide - v0.2.0 Release
 
 ## 📋 Pre-Release Checklist
