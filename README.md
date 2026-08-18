@@ -5,15 +5,15 @@
 
 [![Rust](https://img.shields.io/badge/rust-1.70+-orange.svg)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Development Status](https://img.shields.io/badge/status-alpha-yellow.svg)](https://github.com/Tehlikeli107/universal-ai-dev-assistant)
+[![Development Status](https://img.shields.io/badge/status-alpha-yellow.svg)](https://github.com/salihcankurnaz/universal-ai-dev-assistant)
 
-> **Next-Generation AI-Powered Development Platform with Multi-Provider Support**
+> **Experimental AI-assisted development platform with multi-provider support.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/rust-1.70+-orange.svg)](https://www.rust-lang.org)
-[![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com)
+![Docker configuration](https://img.shields.io/badge/docker-config-present-blue.svg)
 
-## 🌟 Revolutionary Features
+## Core Features
 
 ### 🤖 **Multi-Provider AI Integration**
 - **OpenRouter** - Access to 100+ AI models through one API
@@ -23,7 +23,7 @@
 - **Groq** - Ultra-fast Llama 3.1, Mixtral models
 - **Together AI** - Open-source model hosting
 - **Cohere** - Command R+ models
-- **Ollama** - Local model execution (always-available fallback)
+- **Ollama** - Local model execution option
 
 ### 🎯 **Intelligent Provider Routing**
 - **Priority-based routing** - Use your preferred providers first
@@ -42,7 +42,7 @@
 - **Language Translation** - Convert code between languages
 - **Real-time Streaming** - Live completion responses
 
-### 📊 **Enterprise Features**
+### Platform Components
 - **Cost Tracking** - Monitor API usage and costs
 - **Analytics Dashboard** - Provider performance metrics
 - **Rate Limiting** - Control API usage
@@ -54,7 +54,7 @@
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Tehlikeli107/universal-ai-dev-assistant.git
+git clone https://github.com/salihcankurnaz/universal-ai-dev-assistant.git
 cd universal-ai-dev-assistant
 ```
 
@@ -248,25 +248,24 @@ services:
       - backend
 ```
 
-## 📈 Performance & Scaling
+## Performance & Scaling
 
-- **Sub-100ms Response Times** - Optimized for speed
-- **Horizontal Scaling** - Multiple backend instances
-- **Intelligent Caching** - Reduce API calls by 60%
-- **Connection Pooling** - Efficient resource usage
-- **Rate Limiting** - Prevent API abuse
-- **Health Checks** - Automatic failover
-
+The repository contains components for caching, connection pooling, rate limiting,
+health checks, and multi-instance deployment experiments. No production SLO,
+sub-100-ms latency guarantee, cache-hit percentage, or scalability certification is
+asserted by this README. Benchmark and load-test the exact deployment environment before
+making performance claims.
 ## 💰 Cost Optimization
 
-- **Provider Cost Comparison** - Always use cheapest option
+- **Provider Cost Comparison** - routing can prefer lower-cost options when cost metadata and provider availability are configured
 - **Usage Analytics** - Track spending per provider
 - **Free Tier Maximization** - Use free providers first
 - **Caching Strategy** - Avoid duplicate API calls
 - **Token Optimization** - Minimize prompt sizes
 
-## 🔒 Security Features
+## Security-Oriented Components
 
+> These are implementation surfaces, not a security audit, compliance certification, or production-hardening claim.
 - **API Key Management** - Secure credential storage
 - **Rate Limiting** - Prevent abuse
 - **Input Validation** - Sanitize all inputs
