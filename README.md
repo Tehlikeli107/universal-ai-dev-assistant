@@ -1,128 +1,91 @@
-# 🚀 Universal AI Development Assistant
+# Universal AI Development Assistant
 
-> **Durum**: Erken geliştirme aşamasında (v0.3.0-alpha)  
-> **Hedef**: Çoklu AI sağlayıcı desteği ile güvenlik odaklı geliştirme asistanı
+> **Status:** alpha research/development project. The repository is not presented as a production-ready, security-audited, or performance-certified platform.
 
-[![Rust](https://img.shields.io/badge/rust-1.70+-orange.svg)](https://www.rust-lang.org)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Development Status](https://img.shields.io/badge/status-alpha-yellow.svg)](https://github.com/salihcankurnaz/universal-ai-dev-assistant)
+Universal AI Development Assistant is an experimental multi-provider developer-assistant platform. The codebase explores provider abstraction, routing, code-oriented API actions, usage tracking, and a local web interface around multiple AI backends.
 
-> **Experimental AI-assisted development platform with multi-provider support.**
+## Scope
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Rust](https://img.shields.io/badge/rust-1.70+-orange.svg)](https://www.rust-lang.org)
-![Docker configuration](https://img.shields.io/badge/docker-config-present-blue.svg)
+The repository is intended for:
 
-## Core Features
+- experimenting with a common interface across multiple AI providers;
+- testing provider selection, fallback, and cost-aware routing ideas;
+- exposing code-oriented operations through a backend API;
+- integrating a frontend and editor-facing workflow around those APIs;
+- measuring behavior before making production reliability or performance claims.
 
-### 🤖 **Multi-Provider AI Integration**
-- **OpenRouter** - Access to 100+ AI models through one API
-- **OpenAI** - GPT-4o, GPT-4o-mini, GPT-3.5-turbo
-- **Anthropic** - Claude 3.5 Sonnet, Claude 3 Haiku
-- **Google** - Gemini Pro, Gemini Flash
-- **Groq** - Ultra-fast Llama 3.1, Mixtral models
-- **Together AI** - Open-source model hosting
-- **Cohere** - Command R+ models
-- **Ollama** - Local model execution option
+Provider APIs, model names, prices, rate limits, and SDK behavior change over time. Treat the tracked provider configuration as implementation state, not as a current catalog of every model offered by each vendor.
 
-### 🎯 **Intelligent Provider Routing**
-- **Priority-based routing** - Use your preferred providers first
-- **Cost optimization** - Automatically select cheapest available provider
-- **Performance optimization** - Route to fastest responding provider
-- **Automatic failover** - Seamless fallback when providers fail
-- **Load balancing** - Distribute requests across providers
+## Architecture
 
-### 💻 **Advanced Code Capabilities**
-- **Code Completion** - Context-aware suggestions in any language
-- **Code Analysis** - Security, performance, quality analysis
-- **Documentation Generation** - Auto-generate comprehensive docs
-- **Test Generation** - Create unit tests automatically
-- **Code Explanation** - Understand complex code instantly
-- **Code Refactoring** - Improve code structure and quality
-- **Language Translation** - Convert code between languages
-- **Real-time Streaming** - Live completion responses
+```text
+Frontend / editor client
+        |
+        v
+Rust backend API
+        |
+        +-- provider abstraction
+        +-- routing / fallback
+        +-- usage and cost tracking
+        +-- caching / rate limiting
+        +-- health and metrics surfaces
+        |
+        v
+Configured AI providers
+```
 
-### Platform Components
-- **Cost Tracking** - Monitor API usage and costs
-- **Analytics Dashboard** - Provider performance metrics
-- **Rate Limiting** - Control API usage
-- **Authentication** - JWT-based security
-- **Caching** - Reduce API calls and costs
-- **Health Monitoring** - Real-time provider status
+The repository contains backend, frontend, configuration, and integration surfaces for providers such as OpenAI-compatible endpoints, Anthropic, Google, Groq, OpenRouter, Together, Cohere, and local Ollama-style deployments where configured.
 
-## 🚀 Quick Start
+## Quick start
 
-### 1. Clone the Repository
+### 1. Clone
+
 ```bash
 git clone https://github.com/salihcankurnaz/universal-ai-dev-assistant.git
 cd universal-ai-dev-assistant
 ```
 
-### 2. Configure Environment
+### 2. Configure environment
+
 ```bash
 cp .env.example .env
-# Edit .env with your API keys
 ```
 
-### 3. Run with Docker (Recommended)
+Add only the credentials for providers you intend to use. Do not commit `.env` files or API keys.
+
+### 3. Run with Docker
+
 ```bash
 docker-compose up -d
 ```
 
-### 4. Or Run Locally
+### 4. Or run components locally
+
+Backend:
+
 ```bash
-# Backend
 cd backend
 cargo run
+```
 
-# Frontend (in another terminal)
+Frontend:
+
+```bash
 cd frontend
 npm install
 npm start
 ```
 
-## 🔧 Configuration
+## API examples
 
-### Environment Variables
+Health check:
 
-```bash
-# OpenRouter (Recommended - Access to 100+ models)
-OPENROUTER_API_KEY=your_openrouter_key_here
-
-# OpenAI
-OPENAI_API_KEY=your_openai_key_here
-
-# Anthropic Claude
-ANTHROPIC_API_KEY=your_anthropic_key_here
-
-# Google Gemini
-GOOGLE_API_KEY=your_google_key_here
-
-# Groq (Free tier available)
-GROQ_API_KEY=your_groq_key_here
-
-# Ollama (Local - No API key needed)
-OLLAMA_BASE_URL=http://localhost:11434
-```
-
-### Provider Priorities
-```bash
-# Higher number = higher priority
-OPENROUTER_PRIORITY=9
-OPENAI_PRIORITY=8
-ANTHROPIC_PRIORITY=8
-GROQ_PRIORITY=6
-OLLAMA_PRIORITY=3
-```
-
-## 📚 API Documentation
-
-### Health Check
 ```bash
 curl http://localhost:8080/health
 ```
 
-### Code Completion
+Code completion request:
+
 ```bash
 curl -X POST http://localhost:8080/api/v1/complete \
   -H "Content-Type: application/json" \
@@ -133,191 +96,102 @@ curl -X POST http://localhost:8080/api/v1/complete \
   }'
 ```
 
-### Code Analysis
+Code-analysis request:
+
 ```bash
 curl -X POST http://localhost:8080/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "code": "function add(a, b) { return a + b; }",
     "language": "javascript",
-    "analysis_type": "security"
+    "analysis_type": "quality"
   }'
 ```
 
-### Code Actions
+Provider and metrics surfaces, when enabled by the current backend implementation:
+
 ```bash
-# Generate documentation
-curl -X POST http://localhost:8080/api/v1/code/action \
-  -H "Content-Type: application/json" \
-  -d '{
-    "code": "def quicksort(arr): ...",
-    "language": "python",
-    "action": "document"
-  }'
-
-# Generate tests
-curl -X POST http://localhost:8080/api/v1/code/action \
-  -H "Content-Type: application/json" \
-  -d '{
-    "code": "function add(a, b) { return a + b; }",
-    "language": "javascript",
-    "action": "test"
-  }'
-
-# Translate code
-curl -X POST http://localhost:8080/api/v1/code/action \
-  -H "Content-Type: application/json" \
-  -d '{
-    "code": "def hello(): print(\"Hello\")",
-    "language": "python",
-    "action": "translate",
-    "target_language": "rust"
-  }'
-```
-
-### Provider Management
-```bash
-# List available providers
 curl http://localhost:8080/api/v1/providers
-
-# List available models
 curl http://localhost:8080/api/v1/models
-
-# Get metrics
 curl http://localhost:8080/api/v1/metrics
 ```
 
-## 🏗️ Architecture
+## Configuration
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Frontend      │    │   Backend       │    │   AI Providers  │
-│   (React)       │◄──►│   (Rust)        │◄──►│   (Multiple)    │
-│                 │    │                 │    │                 │
-│ • Dashboard     │    │ • Provider      │    │ • OpenRouter    │
-│ • Code Editor   │    │   Router        │    │ • OpenAI        │
-│ • Analytics     │    │ • Load Balancer │    │ • Anthropic     │
-│ • Settings      │    │ • Cost Tracker  │    │ • Google        │
-└─────────────────┘    │ • Health Monitor│    │ • Groq          │
-                       │ • Rate Limiter  │    │ • Ollama        │
-┌─────────────────┐    │ • Caching       │    │ • Together      │
-│   VSCode Ext    │◄──►│ • Analytics     │    │ • Cohere        │
-│                 │    └─────────────────┘    └─────────────────┘
-│ • Completions   │
-│ • Code Actions  │
-│ • Diagnostics   │
-└─────────────────┘
-```
-
-## 🎨 Frontend Features
-
-- **Modern React Dashboard** - Beautiful, responsive UI
-- **Real-time Provider Status** - Live health monitoring
-- **Cost Analytics** - Track usage and spending
-- **Model Comparison** - Compare provider performance
-- **Code Playground** - Test completions interactively
-- **Settings Management** - Configure providers and preferences
-
-## 🔌 VSCode Extension
-
-- **Intelligent Code Completion** - Context-aware suggestions
-- **Code Actions** - Quick fixes and improvements
-- **Hover Documentation** - Instant code explanations
-- **Diagnostics** - Real-time code analysis
-- **Multi-provider Support** - Choose your preferred AI
-
-## 🐳 Docker Deployment
-
-```yaml
-# docker-compose.yml
-version: '3.8'
-services:
-  backend:
-    build: ./backend
-    ports:
-      - "8080:8080"
-    environment:
-      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-    
-  frontend:
-    build: ./frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
-```
-
-## Performance & Scaling
-
-The repository contains components for caching, connection pooling, rate limiting,
-health checks, and multi-instance deployment experiments. No production SLO,
-sub-100-ms latency guarantee, cache-hit percentage, or scalability certification is
-asserted by this README. Benchmark and load-test the exact deployment environment before
-making performance claims.
-## 💰 Cost Optimization
-
-- **Provider Cost Comparison** - routing can prefer lower-cost options when cost metadata and provider availability are configured
-- **Usage Analytics** - Track spending per provider
-- **Free Tier Maximization** - Use free providers first
-- **Caching Strategy** - Avoid duplicate API calls
-- **Token Optimization** - Minimize prompt sizes
-
-## Security-Oriented Components
-
-> These are implementation surfaces, not a security audit, compliance certification, or production-hardening claim.
-- **API Key Management** - Secure credential storage
-- **Rate Limiting** - Prevent abuse
-- **Input Validation** - Sanitize all inputs
-- **CORS Protection** - Secure cross-origin requests
-- **JWT Authentication** - Secure API access
-- **Audit Logging** - Track all API usage
-
-## 🧪 Testing
+Typical environment variables include provider keys and local endpoint configuration, for example:
 
 ```bash
-# Backend tests
-cd backend
-cargo test
-
-# Frontend tests
-cd frontend
-npm test
-
-# Integration tests
-npm run test:integration
-
-# Load testing
-npm run test:load
+OPENROUTER_API_KEY=...
+OPENAI_API_KEY=...
+ANTHROPIC_API_KEY=...
+GOOGLE_API_KEY=...
+GROQ_API_KEY=...
+OLLAMA_BASE_URL=http://localhost:11434
 ```
 
-## 🤝 Contributing
+Exact required variables depend on the providers enabled in the checked-out revision.
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+## Testing
 
-## 📄 License
+Backend:
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```bash
+cd backend
+cargo test
+```
 
-## 🙏 Acknowledgments
+Frontend, where the tracked package scripts support it:
 
-- **OpenRouter** - For providing access to multiple AI models
-- **Rust Community** - For the amazing ecosystem
-- **React Team** - For the excellent frontend framework
-- **All AI Providers** - For making this possible
+```bash
+cd frontend
+npm test
+```
 
-## 📞 Support
+Before treating a deployment as reliable, also test the exact provider configuration, credentials, network conditions, concurrency, failure modes, and model versions used in that deployment.
 
-- **GitHub Issues** - Bug reports and feature requests
-- **Discussions** - Community support and ideas
-- **Documentation** - Comprehensive guides and examples
+## Security and reliability boundary
 
----
+The repository includes implementation surfaces for authentication, rate limiting, input handling, caching, health checks, and logging. Their presence is **not** evidence of a completed security audit or production hardening.
 
-**Made with ❤️ by the Universal AI Development Assistant Team**
+In particular:
 
-*Empowering developers with the best AI tools available*
+- never commit provider secrets;
+- isolate test credentials from production accounts;
+- validate provider-specific request and response handling;
+- review logging paths for accidental secret or source-code exposure;
+- load-test the exact deployment before making latency or scalability claims;
+- do not infer compliance certification from the presence of security-oriented components.
+
+## Performance boundary
+
+No universal latency, throughput, cost-saving, availability, or scalability guarantee is claimed. Performance depends on provider response time, selected models, network conditions, cache state, rate limits, request size, and deployment topology.
+
+Any published benchmark should record at least:
+
+- commit SHA;
+- provider/model identifiers;
+- request workload;
+- hardware and network context;
+- concurrency;
+- cache state;
+- raw latency/error observations;
+- measurement date.
+
+## Project status
+
+This repository should be read as an **integration and systems prototype**. Useful next hardening steps include:
+
+1. provider-contract tests against current APIs;
+2. reproducible end-to-end integration tests;
+3. explicit supported/unsupported feature matrix;
+4. benchmark fixtures with raw result artifacts;
+5. dependency and secret-scanning CI;
+6. threat modeling and independent security review before production use.
+
+## Contributing
+
+Issues and pull requests are welcome when they include a reproducible problem statement or a clearly scoped change. Avoid adding new provider or performance claims without a test or source that can be independently checked.
+
+## License
+
+See the repository's [`LICENSE`](LICENSE) file for the current project license.
